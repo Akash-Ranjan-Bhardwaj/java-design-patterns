@@ -11,5 +11,10 @@ class Main{
 
         Product product2 = new Product((float)200);
         System.out.println(sc2.discountedPrice(new DiscountRequest(product2.price,10)));
+
+        ShoppingCart sc3= new ShoppingCart(new NoDiscount  ());
+
+        Product product3 = new Product((float)2000);
+        System.out.println(sc3.discountedPrice(new DiscountRequest(product3.price,0)));
     }
 }

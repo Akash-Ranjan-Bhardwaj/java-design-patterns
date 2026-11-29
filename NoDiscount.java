@@ -1,10 +1,11 @@
 public class NoDiscount implements DiscountStrategy {
     
     @Override 
-    public float applyDiscount(float price){
-        return price;
+    public float applyDiscount(DiscountRequest rq){
+        return rq.price;
     }
 
+    
     
 
     
