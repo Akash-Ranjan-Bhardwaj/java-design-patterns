@@ -1,3 +1,3 @@
 public interface DiscountStrategy {
-    float applyDiscount(float price);
+    float applyDiscount(DiscountRequest discountRequest);
 }
