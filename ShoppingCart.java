@@ -5,7 +5,12 @@ public class ShoppingCart {
         this.discountStrategy= ds;
     }
 
-    public float discountedPrice(DiscountRequest dq){
-        return discountStrategy.applyDiscount(dq);
+    public float discountedPrice(Product p){
+        return discountStrategy.applyDiscount(p.price);
+    }
+
+    public void setDiscountStrategy(DiscountStrategy dq) {
+        this.discountStrategy= dq;
+        
     }
 }

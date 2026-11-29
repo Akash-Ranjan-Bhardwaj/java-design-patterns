@@ -1,20 +1,24 @@
-class Main{
-    public static void main(String[] args){
-        System.out.println("hey ranjan");
+public class Main {
 
-        ShoppingCart sc= new ShoppingCart(new FlatDiscount());
+    public static void main(String[] args) {
 
-        Product product = new Product((float)100);
-        System.out.println(sc.discountedPrice(new DiscountRequest(product.price, 10) ));
+        Product product = new Product(2000);
 
-        ShoppingCart sc2= new ShoppingCart(new PercentageDiscount  ());
+        ShoppingCart cart =
+            new ShoppingCart(new NoDiscount());
 
-        Product product2 = new Product((float)200);
-        System.out.println(sc2.discountedPrice(new DiscountRequest(product2.price,10)));
+        System.out.println(cart.discountedPrice(product));
 
-        ShoppingCart sc3= new ShoppingCart(new NoDiscount  ());
+        cart.setDiscountStrategy(
+            new PercentageDiscount(20)
+        );
 
-        Product product3 = new Product((float)2000);
-        System.out.println(sc3.discountedPrice(new DiscountRequest(product3.price,0)));
+        System.out.println(cart.discountedPrice(product));
+
+        cart.setDiscountStrategy(
+            new FlatDiscount(300)
+        );
+
+        System.out.println(cart.discountedPrice(product));
     }
 }

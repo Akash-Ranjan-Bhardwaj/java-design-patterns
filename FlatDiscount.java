@@ -1,10 +1,12 @@
-public class FlatDiscount implements DiscountStrategy {
+class FlatDiscount implements DiscountStrategy {
 
-    
+    private final float amount;
 
-    @Override
-    public float applyDiscount(DiscountRequest dReq) {
-        return dReq.price-dReq.discountValue;
+    public FlatDiscount(float amount) {
+        this.amount = amount;
     }
-    
+
+    public float applyDiscount(float price) {
+        return Math.max(0, price - amount);
+    }
 }

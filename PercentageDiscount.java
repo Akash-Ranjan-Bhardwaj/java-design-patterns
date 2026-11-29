@@ -1,9 +1,12 @@
-public class PercentageDiscount implements DiscountStrategy {
+class PercentageDiscount implements DiscountStrategy {
 
-    
+    private final float percentage;
 
-    @Override
-    public float applyDiscount(DiscountRequest dReq){
-        return dReq.price*(float)(1-dReq.discountValue/100);
+    public PercentageDiscount(float percentage) {
+        this.percentage = percentage;
+    }
+
+    public float applyDiscount(float price) {
+        return price - (price * percentage / 100);
     }
 }
